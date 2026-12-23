@@ -20,6 +20,28 @@ Status.PartialDev - There is partial support in the development version
 
 export const libs: Library[] = [
 	{
+		name: 'discord.blood',
+		url: 'https://github.com/infinitytmbots/discord.blood',
+		language: 'Blood',
+		apiVer: 10,
+		gwVer: 10,
+		slashCommands: Status.Yes,
+		buttons: Status.Yes,
+		selectMenus: Status.Yes,
+		threads: Status.Yes,
+		guildStickers: Status.Yes,
+		contextMenus: Status.Yes,
+		autocomplete: Status.Yes,
+		scheduledEvents: Status.Yes,
+		timeouts: Status.Yes,
+		modals: Status.Yes,
+		permsv2: Status.Yes,
+		automod: Status.Yes,
+		localization: Status.Yes,
+		forums: Status.Yes,
+		appSubscriptions: Status.Yes
+	},
+	{
 		name: 'Concord',
 		url: 'https://github.com/Cogmasters/concord',
 		language: 'C',
