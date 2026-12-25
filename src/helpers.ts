@@ -1,4 +1,5 @@
-export type version = 6 | 7 | 8 | 9 | 10 | null | [number, number]
+export type Version = 6 | 7 | 8 | 9 | 10 | null | [number, number]
+export type VoiceVersion = 1 | 3 | 4 | 5 | 8 | 'E2EE' | null
 export type LinkableString = Status | [Status.PR | Status.InDev, string]
 
 export const enum Status {
@@ -7,30 +8,43 @@ export const enum Status {
 	Partial,
 	InDev,
 	PartialDev,
-	PR
+	PR,
 }
 
-export interface Library {
+export const versionColumns = [
+	['apiVer', 'API Version'],
+	['gwVer', 'Gateway Version'],
+	['voiceVer', 'Voice Version'],
+] as const
+
+export const featureColumns = [
+	['slashCommands', 'Slash Commands'],
+	['buttons', 'Buttons'],
+	['selectMenus', 'Select Menus'],
+	['threads', 'Threads'],
+	['guildStickers', 'Guild Stickers'],
+	['contextMenus', 'Context Menus'],
+	['autocomplete', 'Autocomplete'],
+	['scheduledEvents', 'Scheduled Events'],
+	['timeouts', 'Timeouts'],
+	['modals', 'Modals'],
+	['permsv2', 'Perms v2'],
+	['automod', 'AutoMod'],
+	['localization', 'Localization'],
+	['forums', 'Forums'],
+	['monetization', 'Monetization'],
+	['userApps', 'User Apps'],
+	['polls', 'Polls'],
+	['forwarding', 'Forwarding'],
+	['appEmoji', 'App Emoji'],
+	['componentsV2', 'Components V2'],
+] as const
+
+export type Library = {
 	name: string
 	url: string
 	language: string
-	apiVer: version
-	gwVer: version
-	slashCommands: LinkableString
-	buttons: LinkableString
-	selectMenus: LinkableString
-	threads: LinkableString
-	guildStickers: LinkableString
-	contextMenus: LinkableString
-	autocomplete: LinkableString
-	scheduledEvents: LinkableString
-	timeouts: LinkableString
-	modals: LinkableString
-	permsv2: LinkableString
-	automod: LinkableString
-	localization: LinkableString
-	forums: LinkableString,
-	appSubscriptions?: LinkableString
-}
-
-export const features = ['Library', 'API Version', 'Gateway Version', 'Sash Commands', 'Buttons', 'Select Menus', 'Threads', 'Guild Stickers', 'Context Menus', 'Autocomplete', 'Scheduled Events', 'Timeouts', 'Modals', 'Perms v2', 'AutoMod', 'Localization', 'Forums', 'App Subscriptions']
+	apiVer: Version
+	gwVer: Version
+	voiceVer: VoiceVersion
+} & Record<(typeof featureColumns)[number][0], LinkableString>
