@@ -1,58 +1,48 @@
-import { Library, LinkableString, Status, version } from "~/helpers";
+import { featureColumns, Library, LinkableString, Status, versionColumns } from "~/helpers";
 import { TableCell, TableRow } from "./ui/table";
 
-const data = [
-	"slashCommands",
-	"buttons",
-	"selectMenus",
-	"threads",
-	"guildStickers",
-	"contextMenus",
-	"autocomplete",
-	"scheduledEvents",
-	"timeouts",
-	"modals",
-	"permsv2",
-	"automod",
-	"localization",
-	"forums",
-	"appSubscriptions",
-] as const
-
-function VersionCell({ ver }: { ver: version }) {
-	return <TableCell className={`text-base w-[50px] ${typeof ver === 'number' ? ver <= 7 ? 'text-red-600' : ver >= 9 ? 'text-green-600' : 'text-amber-700' : !ver ? 'text-inherit' : ver[1] >= 8 ? 'text-amber-700' : 'text-red-600' }`}>{typeof ver === 'number' ? ver : !ver ? '-' : `${ver[0]} stable, ${ver[1]} dev`}</TableCell>
-}
-
-const LinkableStringColor = {
-	[Status.Yes]: 'text-green-600',
-	[Status.No]: 'text-red-600',
-	[Status.InDev]: 'text-amber-700',
-	[Status.Partial]: 'text-amber-700',
-	[Status.PartialDev]: 'text-amber-700',
-	[Status.PR]: 'text-amber-700',
-	['undefined']: '-'
-}
-
-const LinkableStringText = {
+const statusText = {
 	[Status.Yes]: 'Yes',
 	[Status.No]: 'No',
-	[Status.InDev]: 'Dev Version',
 	[Status.Partial]: 'Partial',
+	[Status.InDev]: 'Dev Version',
 	[Status.PartialDev]: 'Partial (Dev Version)',
 	[Status.PR]: 'Has a PR',
-	['undefined']: '-'
 }
 
-function LinkableStringCell({ link }: { link: LinkableString | undefined }) {
-	return <TableCell className={`text-base ${typeof link === 'number' ? LinkableStringColor[link] : !link ? 'text-inherit' : LinkableStringColor[link[0] ?? 'undefined']}`}>{typeof link === 'number' ? LinkableStringText[link] : !link ? '-' : <a target="_blank" href={link[1]} className="underline underline-offset-4">{LinkableStringText[link[0] ?? 'undefined']}</a>}</TableCell>
+const statusColor = {
+	[Status.Yes]: 'text-green-700 dark:text-green-400',
+	[Status.No]: 'text-muted-foreground',
+	[Status.Partial]: 'text-amber-800 dark:text-amber-300',
+	[Status.InDev]: 'text-amber-800 dark:text-amber-300',
+	[Status.PartialDev]: 'text-amber-800 dark:text-amber-300',
+	[Status.PR]: 'text-amber-800 dark:text-amber-300',
+}
+
+function StatusCell({ value }: { value: LinkableString }) {
+	const [status, url] = Array.isArray(value) ? value : [value, undefined]
+	return <TableCell className={`whitespace-nowrap px-4 py-2.5 ${statusColor[status]}`}>
+		{url ? (
+			<a href={url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+				{statusText[status]}
+			</a>
+		) : statusText[status]}
+	</TableCell>
 }
 
 export function LibraryRow({ library }: { library: Library }) {
-	return <TableRow key={library.name}>
-		<TableCell className='font-bold text-base'><a href={library.url} target="_blank" className="hover:underline underline-offset-4 decoration-1">{library.name}</a></TableCell>
-		<VersionCell ver={library.apiVer} />
-		<VersionCell ver={library.gwVer} />
-		{/* <TableCell className='text-lg'><a href={library.url}>{library.name}</a></TableCell> */}
-		{data.map(name => <LinkableStringCell link={library[name]} key={name}/>)}
+	return <TableRow className="group">
+		<th scope="row" className="sticky left-0 z-10 whitespace-nowrap border-r bg-background px-4 py-2.5 text-left font-semibold group-hover:bg-muted">
+			<a href={library.url} target="_blank" rel="noopener noreferrer" className="hover:underline underline-offset-4">
+				{library.name}
+			</a>
+		</th>
+		{versionColumns.map(([key]) => {
+			const value = library[key]
+			return <TableCell key={key} className="whitespace-nowrap px-4 py-2.5 tabular-nums">
+				{Array.isArray(value) ? `${value[0]} stable, ${value[1]} dev` : value ?? '–'}
+			</TableCell>
+		})}
+		{featureColumns.map(([key]) => <StatusCell key={key} value={library[key]} />)}
 	</TableRow>
 }
