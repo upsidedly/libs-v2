@@ -1,8 +1,36 @@
 import { Library, Status } from "./helpers";
 
-// Comparison data from https://libs.advaith.io/.
+// Comparison data from https://libs.advaith.io/ and library contributors.
 // Link pull requests and development versions with [Status.PR, url] or [Status.InDev, url].
 export const libs: Library[] = [
+	{
+		name: 'discord.blood',
+		url: 'https://github.com/infinitytmbots/discord.blood',
+		language: 'Blood',
+		apiVer: 10,
+		gwVer: 10,
+		voiceVer: null,
+		slashCommands: Status.Yes,
+		buttons: Status.Yes,
+		selectMenus: Status.Yes,
+		threads: Status.Yes,
+		guildStickers: Status.Yes,
+		contextMenus: Status.Yes,
+		autocomplete: Status.Yes,
+		scheduledEvents: Status.Yes,
+		timeouts: Status.Yes,
+		modals: Status.Yes,
+		permsv2: Status.Yes,
+		automod: Status.Yes,
+		localization: Status.Yes,
+		forums: Status.Yes,
+		monetization: Status.Yes,
+		userApps: Status.Yes,
+		polls: Status.Yes,
+		forwarding: Status.Yes,
+		appEmoji: Status.Yes,
+		componentsV2: Status.Yes,
+	},
 	{
 		name: 'Concord',
 		url: 'https://github.com/Cogmasters/concord',
